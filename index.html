@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#176dcc">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://api.nostalgic.llll-ll.com/ranking">
 <title>飞跃深圳湾 · 小獭冲浪</title>
 <style>
 :root{--u:1px;--ink:#10385a;--paper:#fffbed;--top:max(env(safe-area-inset-top),15px);--safe:env(safe-area-inset-bottom)}
@@ -90,7 +90,8 @@ li b{color:#e95b2d}
 #preview:focus-visible{outline-color:white}
 #zone{position:absolute;bottom:max(10.25%,calc(var(--safe) + 3.3em));left:50%;transform:translateX(-50%);padding:.4em 1em;font-size:.85em;display:flex;align-items:center;gap:.66em;white-space:nowrap;background:#082953d9;border:1px solid #6bc6e588}
 #zone b{color:#7dffff;letter-spacing:.09em;font:900 1em Arial}
-#zone span{letter-spacing:.05em}
+#zone span{letter-spacing:.01em}
+#zone #tempo{color:#ffef96;font-size:.97em}
 #zone svg{height:1em;width:1em;color:#9aeaff}
 #zone em{display:flex;gap:.3em;align-items:center}
 #zone i{width:.61em;height:.61em;transform:rotate(45deg);border:1px solid #7ae8ff;border-radius:2px}
@@ -112,6 +113,51 @@ li b{color:#e95b2d}
 #night .row .glass{padding:.72em 1.05em}
 #extra{font-size:.85em;color:#12638d}
 #replayShow{margin:auto;padding:.55em .4em 0;font-weight:800;color:#12638d;font-size:.87em}
+#extras{display:flex;gap:.65em;justify-content:center}
+#extras button{min-height:2.85em;padding:0 .85em}
+#openRank{font-size:.94em;background:linear-gradient(#125c90,#12386f);border-color:#ffe479;color:#fff5ac}
+#openRank svg{color:#ffde47}
+#rankLink{color:#1265a5;padding:.55em .6em .14em}
+#board{padding:1.35em .88em 1em;width:calc(368 * var(--u));max-height:100%;overflow:auto;touch-action:pan-y}
+#board h2{margin:0 auto .25em;font-size:1.48em}
+#board p{font-size:.81em}
+#board h2 svg{color:#f39326;margin-right:.3em;vertical-align:middle}
+#identity{display:flex;align-items:center;justify-content:space-between;border-radius:1em;padding:.65em .8em;background:linear-gradient(120deg,#0f4d85,#166da2);color:white;text-align:left}
+#identity strong{font-size:1.13em;color:#ffeb78}
+#identity small{font-size:.78em;color:#cdf9ff}
+#meName{display:block;font-size:1em}
+#editName{color:#c3fffc;padding:.25em .5em;margin-left:.4em;font-size:.75em;border:1px solid #a8fbff;border-radius:2em}
+#nickEdit{display:flex;justify-content:center;gap:.5em;margin:.7em 0}
+#nickEdit input,#boardURL{width:67%;min-width:0;background:#fff;border:2px solid #93ccce;color:var(--ink);font:inherit;border-radius:.6em;padding:.4em .5em;font-size:max(16px,.89em);user-select:text;-webkit-user-select:text}
+#boardURL{width:100%;font-weight:500}
+#board #challenge{color:#80512a;background:#ffedab;border-radius:1em;padding:.48em;margin:.45em 0 0}
+#rankList{overflow-y:auto;max-height:calc(248 * var(--u));overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;min-height:4em}
+.rankRow{display:grid;grid-template-columns:2.7em 1fr 5.6em;align-items:center;column-gap:.34em;text-align:left;min-height:2.78em;font-size:.93em;border-bottom:1px solid #16686620;padding:.2em .35em}
+.rankRow em{font-style:normal;min-width:1.8em;text-align:center;font-size:1em;padding:.12em .2em;color:#417798;justify-self:center}
+.rankRow .medal{background:#ffdf60;color:#804412;border-radius:.55em;box-shadow:0 2px #e99b2e}
+.rankRow .m2{color:#38516e;background:#d7e4ef;box-shadow:0 2px #9cb8cd}
+.rankRow .m3{color:#80412f;background:#ffb07a;box-shadow:0 2px #e37b4a}
+.rankRow b{color:#075891;text-align:right;font-size:1.07em;font-variant-numeric:tabular-nums}
+.rankRow.mine{background:#bef6e9;border-radius:.8em}
+.rankRow.invite{background:#fff0a7;border-radius:.8em}
+.rankRow span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rankHead{font-size:.82em;color:#347286;min-height:2.6em}
+#rankStatus{font-weight:600;min-height:1.5em}
+#board .link{padding:.55em .75em;font-size:.88em}
+#board .big{font-size:1em;min-width:7.7em;padding:0 .94em}
+#board .water{background:linear-gradient(#b7fff8,#40eeee);box-shadow:0 .22em #119cac,0 .36em #103961;text-shadow:none}
+#rankEmpty{padding:1.15em .5em;color:#427584;font-size:.92em}
+#rankHint{white-space:normal;font-size:.81em}
+#toggleRank{border:1px solid #106684;background:#ffe47f;color:#633905;padding:.55em .9em;border-radius:2em;font-size:.82em;font-weight:900;flex-shrink:0}
+#toggleRank[aria-pressed=true]{color:#186080;background:#e0f5ef}
+#toggleRank:disabled,#refreshRank:disabled{opacity:.6}
+#rankControl{display:flex;align-items:center;gap:.5em;justify-content:space-between;margin-top:.6em}
+#rankControl p{font-size:.75em;text-align:left;line-height:1.45;margin:0}
+#rankStatus{line-height:1.42;margin:.65em 0 0}
+#rankLink{background:#def5f5;padding:.48em .85em;border-radius:2em}
+#card #report{word-break:break-all;line-height:1.45;font-size:.87em}
+#result #replayShow{padding-left:.3em;padding-right:.3em}
+#place{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -128,7 +174,7 @@ li b{color:#e95b2d}
    <div><button id="go" class="big"><svg viewBox="0 0 24 24"><path d="M3 22V2h2v1q3-2 8 0t9-1v12q-4 3-9 1t-8 0v7Z"/><path fill="#ffeb70" d="M7 5h4v4H7zm4 4h4v4h-4zm4-3h4v4h-4z"/></svg>闯关模式</button><p>每程 12 道浪</p></div>
    <div><button id="endless" class="big"><svg viewBox="0 0 32 22"><path fill="none" stroke="currentColor" stroke-width="4" d="M16 11C9-1 2 3 2 11S9 23 16 11 30 3 30 11 23 23 16 11Z"/></svg>无限模式</button><p id="longest">一口气冲到落水</p></div>
   </div>
-  <button id="preview" class="glass"><svg viewBox="0 0 28 24"><path d="M5 7l18 10M5 17L23 7M10 12h8" fill="none" stroke="currentColor" stroke-width="2.7"/><circle cx="5" cy="6" r="4"/><circle cx="23" cy="6" r="4"/><circle cx="5" cy="18" r="4"/><circle cx="23" cy="18" r="4"/><circle cx="14" cy="12" r="4"/></svg>人才公园无人机秀</button>
+  <div id="extras"><button id="openRank" class="glass"><svg viewBox="0 0 24 24"><path d="M5 2h14v2h4v3c0 4-3 6-6 6-1 1.7-2 2.5-4 3v3h4v3H7v-3h4v-3c-2-.5-3-1.3-4-3-3 0-6-2-6-6V4h4zm0 4H3c0 3 1 4 3 5zm14 0-1 5c2-1 3-2 3-5Z"/></svg>无限榜</button><button id="preview" class="glass"><svg viewBox="0 0 28 24"><path d="M5 7l18 10M5 17L23 7M10 12h8" fill="none" stroke="currentColor" stroke-width="2.7"/><circle cx="5" cy="6" r="4"/><circle cx="23" cy="6" r="4"/><circle cx="5" cy="18" r="4"/><circle cx="23" cy="18" r="4"/><circle cx="14" cy="12" r="4"/></svg>人才公园无人机秀</button></div>
  </div>
 </div>
 <div id="play" class="layer" hidden>
@@ -137,7 +183,7 @@ li b{color:#e95b2d}
   <div id="points"><div id="total">0</div><div id="chain"></div></div>
   <button class="glass circle" id="pause" aria-label="暂停"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="2"/><rect x="14" y="3" width="5" height="18" rx="2"/></svg></button>
  </div>
- <div id="zone" class="glass"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 23Q3 14 3 9A9 9 0 1 1 21 9Q21 14 12 23M8 9a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg><span id="place"></span><em id="lights"></em><b id="lightCount"></b></div>
+ <div id="zone" class="glass"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 23Q3 14 3 9A9 9 0 1 1 21 9Q21 14 12 23M8 9a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg><span id="place"></span><b id="tempo"></b><em id="lights"></em><b id="lightCount"></b></div>
  <div id="hint" hidden></div>
 </div>
 <section id="night" class="layer" hidden>
@@ -152,7 +198,7 @@ li b{color:#e95b2d}
   <h2>踩浪小诀窍</h2>
   <ol><li><b>金圈必踩。</b>小獭落进金圈时点一下，得 100 分。连续踩中星星，每圈多加 50 分，最多加 500 分。</li>
   <li><b>蓝光选抢。</b>飞进蓝圈时多点一下，得 300 分并再弹高一截。下来还要踩金圈，注意桥边的浪会上下移动。</li>
-  <li><b>留意双箭头。</b>遇到疾风浪，小獭下落更快，看准金圈再点。</li>
+  <li><b>跟拍加分。</b>音符碰到圈边时点，额外加 50 分。双箭头只有两拍。每 4 浪换一张地图。</li>
   <li><b>闯关每 12 浪看秀，无限模式落水才停。</b>两种模式都能解锁无人机队形。每 12 浪内，每抢到 2 束蓝光就多一组，最多 5 组。</li></ol>
   <div class="row"><button class="big" id="ready">闯关模式</button><button class="big aqua" id="readyFree">无限模式</button></div>
  </div>
@@ -170,8 +216,26 @@ li b{color:#e95b2d}
   <div class="row" id="stats"><span>已过浪数<b id="count"></b></span><span>完美次数<b id="great"></b></span><span>最高连击<b id="max"></b></span></div>
   <div id="extra"></div>
   <button id="retry" class="big">再来一局</button>
-  <div><button id="replayShow" class="link">回看无人机秀</button></div>
+  <div><button id="rankLink" class="link" hidden>无限榜</button><button id="replayShow" class="link">回看无人机秀</button></div>
   <div class="row"><button class="link" id="back">回到首页</button><button class="link" id="share"><svg viewBox="0 0 24 24"><path d="M21 5a4 4 0 1 1-8 0 4 4 0 1 1 8 0M9 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M21 19a4 4 0 1 1-8 0 4 4 0 1 1 8 0M6 10l8-5 1 2-8 5zm0 4 1-2 8 5-1 2Z"/></svg>分享战报</button></div>
+ </div>
+ <div class="sheet" id="board" hidden>
+  <button class="close" id="rankClose" aria-label="关闭排行榜">×</button>
+  <h2>无限模式排行榜</h2>
+  <p id="rankHint">每人只计最高分 · 同分并列</p>
+  <div id="identity">
+   <div><div id="meName"><span id="nick"></span><button id="editName">改名</button></div><small id="myBest"></small></div>
+   <strong id="myRank">未上榜</strong>
+  </div>
+  <form id="nickEdit" hidden><input id="nickInput" maxlength="8" autocomplete="off" aria-label="游戏昵称" placeholder="1–8 个字，勿填真名"><button class="link" type="submit">确定</button></form>
+  <div id="rankControl"><p id="rankPrivacy">开启后向 Nostalgic 公开游戏昵称和无限最高分，刷新纪录自动更新。</p><button id="toggleRank" aria-pressed="false">开启上榜</button></div>
+  <p id="challenge" hidden></p>
+  <div class="rankRow rankHead"><em>名次</em><span>冲浪选手</span><b>最高分</b></div>
+  <div id="rankList"></div>
+  <p id="rankStatus" aria-live="polite"></p>
+  <input readonly id="boardURL" aria-label="分享链接" hidden>
+  <div class="row"><button class="big water" id="copyRank">邀请好友</button><button class="big" id="rankStart">挑战无限</button></div>
+  <div class="row"><button class="link" id="rankBack">回到首页</button><button class="link" id="refreshRank">刷新榜单</button></div>
  </div>
  <div class="sheet" id="card" hidden>
   <h2>我的冲浪战报</h2>
@@ -413,10 +477,14 @@ function skyline(n,rnd,route){
  for(let i=-221;i<476;i+=12)dot(i,-i*.052-1,1.25,'#fff6af');
  end();end()
 }
-function paintSky(n,route=false){
+function paintSky(n,route=false,map=-1){
  const layer=document.createElement('canvas');layer.width=round(W*D);layer.height=round(H*D);
  const old=c;c=layer.getContext('2d',{alpha:false});c.scale(D,D);
  let p=palettes[n],stars=rand(306),rnd=rand(1068),sx=W/2+min(W*.18,235),sy=horizon-H*.19;
+ if(map>=4){
+  p=coastColors[map-4];sx=W/2-min(W*.205,225);sy=horizon-H*(map===5?.147:map===6?.285:.206);
+  c.lineJoin=c.lineCap='round'
+ }
  rect(0,0,W,horizon+2,grad(0,horizon,...p.slice(0,6)));
  if(n)for(let i=0;i<154;i++){
   let x=stars()*W,y=stars()*horizon*.72;
@@ -425,34 +493,42 @@ function paintSky(n,route=false){
  if(!n){
   for(let j=0;j<9;j++)poly([sx,sy,sx-1400+j*290,0,sx-1254+j*290,0],'#fffad61a')
  }
- glow(sx,sy,191,n===2?'#ec99cb66':'#fff790f5');
-
-
- for(let i=0;i<99;i++){
+ glow(sx,sy,191,map===4?'#f4ffeeac':n===2?'#ec99cb66':'#fff790f5');
+ for(let i=0;i<(map===6?0:99);i++){
   let y=lerp(horizon*.35,horizon*.94,rnd());
   oval(rnd()*W,y,9+rnd()*86,.3+rnd()*1.6,n===2?'#e18cbc4a':'#fff6bb62')
  }
- for(let i=0;i<2;i++){
+ for(let i=0;i<(map===6?0:2);i++){
   let side=i?-1:1;
   cloud(i?W+52:-71,horizon*.609+(i?-2:30),min(1.7,W*.0027),side,n,rnd);
   cloud(i?W+44:-27,horizon*.817+(i?-21:0),min(1.76,W*.0024),side,n,rnd);
   if(W>690)cloud(W/2-side*366,horizon*.83,.84,side,n,rnd)
  }
- rect(0,horizon*.53,W,horizon*.48,grad(horizon*.53,horizon,n===2?'#fa817600':'#ffb47000',n===2?'#c569abc0':'#ff956adb'));
- glow(sx,sy,114,n===2?'#ebcafe66':'#ffb651c8');
- dot(sx,sy,47,n===2?'#fff6d9':'#fffbd7');
- if(n===2)dot(sx-14,sy-13,43,'#9964bf');
- else for(let j=0;j<4;j++)oval(sx+(j%2?.65:-.4)*47,sy+16+9*j,29+6*j,.6+j*.45,'#ffd982c9');
- skyline(n,rnd,route);
+ if(map===4){
+  rect(0,horizon*.38,W,horizon*.62,grad(horizon*.38,horizon,'#cefbff00','#d3ffffb0','#a8fff9'));
+  glow(sx,sy,105,'#f6fff9ff');dot(sx,sy,34,'#ffffee')
+ }else if(map===6){
+  glow(sx,sy,104,'#76c9fe75');
+  dot(sx,sy,27,'#cef9ff');dot(sx+11,sy-8,25,'#4546a0');
+  for(let i=0;i<4;i++)oval(sx,sy,37+12*i,37+12*i,null,'#7af6ff26')
+ }else{
+  rect(0,horizon*.53,W,horizon*.48,grad(horizon*.53,horizon,n===2?'#fa817600':'#ffb47000',n===2?'#c569abc0':'#ff956adb'));
+  glow(sx,sy,114,n===2?'#ebcafe66':'#ffb651c8');
+  dot(sx,sy,map===5?61:47,n===2?'#fff6d9':'#fffbd7');
+  if(n===2)dot(sx-14,sy-13,43,'#9964bf');
+  else for(let j=0;j<4;j++)oval(sx+(j%2?.65:-.4)*47,sy+16+9*j,29+6*j,.6+j*.45,'#ffd982c9')
+ }
+ if(map>=4)coastBackdrop(map,rnd);
+ else skyline(n,rnd,route);
  rect(0,horizon,W,H-horizon+1,grad(horizon,H,...p.slice(6)));
- rect(0,horizon,W,3,'#ffdd9d');rect(0,horizon+4,W,1,'#ffbc875a');
+ rect(0,horizon,W,3,map===6?'#55d8ff':map===4?'#f7ffff':'#ffdd9d');rect(0,horizon+4,W,1,'#ffbc875a');
  for(let i=0;i<W*1.6;i++){
   let t=rnd()**1.72,y=lerp(horizon,H,t),x=rnd()*W;
   oval(x,y,(rnd()+.1)*(15+60*t),.5+t*rnd()*3,i%3===0?'#cefaff27':'#03237913',null,1,-.035*sin(i))
  }
  for(let i=0;i<225;i++){
   let t=rnd()**2,x=sx+(rnd()-.5)*(87+210*t);
-  oval(x,horizon+(H-horizon)*.86*t,rnd()*(23+t*28),.5+t*1.4,i%4?'#fff4a554':'#ff947d88')
+  oval(x,horizon+(H-horizon)*.86*t,rnd()*(23+t*28),.5+t*1.4,map===4?'#edfff97a':map===6?'#9180fc52':i%4?'#fff4a554':'#ff947d88')
  }
  c=old;return layer
 }
@@ -463,7 +539,13 @@ function boat(x,y,s){
  path('M0 -39L20 -8 0 -19Z','#ff6548');oval(0,4,34,1.1,'#fff9d1');end()
 }
 function sea(n,blend){
- if(!layers[n])layers[n]=paintSky(n,mode!=='home');
+ const map=mode==='home'?-1:(jump.map??floor(jump.i/4));
+ // Reuse the existing resize-aware cache. A custom coast replaces the
+ // previous plate instead of accumulating one full-size canvas per stop.
+ const scene=map<0?map:map<3?0:map;
+ if(layers.scene!==scene){layers=[];layers.scene=scene}
+ if(map>=3){n=map<5?0:map-4;blend=0}
+ if(!layers[n])layers[n]=paintSky(n,map>=0&&map<3,map);
  c.drawImage(layers[n],0,0,W,H);
  if(blend>0&&n<2){
   if(!layers[n+1])layers[n+1]=paintSky(n+1,mode!=='home');
@@ -475,7 +557,7 @@ function sea(n,blend){
   let pulse=sin(i+clock*2.9);
   if(i%5)oval(x,y,(1.3+pulse)*(3+9*t),.7+t,'#d4ffff88');else spark(x,y,3.5*(pulse+1),'#fffce6')
  }
- for(let j=0;j<2;j++){
+ for(let j=0;j<(map>=5?0:2);j++){
   let x=((j?.9:.11)*W-seaX*.1+W*100-clock*2)%(W+88)-44;
   boat(x,horizon+(j?28:12)+1.4*sin(clock*3),j?.8:.52)
  }
@@ -575,6 +657,108 @@ function soundIcon(){
  $('volume').setAttribute('d',sound?'M16 8q4 4 0 8m3-11q7 7 0 14':'M16 9l6 6m0-6-6 6');
  $('sound').setAttribute('aria-pressed',sound);$('sound').setAttribute('aria-label',sound?'关闭音效':'开启音效')
 }
+// One 16-beat progression, with a different voicing and motif for each map.
+// The beat on landing is also the downbeat of the following flight.
+const surfChords=[
+ [48,60,64,67,69,72,76],[43,59,62,64,67,71,74],
+ [45,60,64,67,69,72,76],[41,60,64,65,69,72,77]
+];
+const surfMotifs=[
+ [3,5,4,2,3,1,2,4], [1,3,2,5,4,2,3,0], [2,4,6,5,3,0,2,4],
+ [3,4,5,0,2,3,1,2], [4,2,1,3,5,4,3,2], [1,2,4,3,2,5,4,0], [5,3,2,1,2,4,3,5]
+];
+let surfBus=null,surfBeat=0,surfJump=null,surfStep=0;
+function rhythmReset(){
+ if(!surfBus)return;
+ const bus=surfBus,t=bus.context.currentTime;
+ surfBus=null;
+ bus.gain.setTargetAtTime(0,t,.008);
+ setTimeout(()=>bus.disconnect(),80)
+}
+function surfNote(at,hz,length,volume,shape='sine',tail=hz){
+ const osc=audio.createOscillator(),env=audio.createGain();
+ osc.type=shape;
+ osc.frequency.setValueAtTime(hz,at);
+ if(hz!==tail)osc.frequency.exponentialRampToValueAtTime(tail,at+length*.57);
+ env.gain.setValueAtTime(0,at);
+ env.gain.linearRampToValueAtTime(volume,at+.006);
+ env.gain.exponentialRampToValueAtTime(.0001,at+length);
+ osc.connect(env);env.connect(surfBus);osc.start(at);osc.stop(at+length+.01)
+}
+function surfTick(time,step,period,j){
+ const map=j.map??0,beat=(surfBeat+floor(step/2))%16;
+ const chord=surfChords[floor(beat/4)],part=surfMotifs[map];
+ const pitch=midi=>440*2**((midi-69)/12);
+ const pick=part[beat%8];
+ if(step%2){
+  // Offbeats: a quiet closed shaker and an occasional harp pickup.
+  surfNote(time,1720,.047,.009,'triangle',990);
+  if((beat+map)%4===3)surfNote(time,pitch(chord[3]),period*.42,.026);
+  return
+ }
+ const target=step===j.beats*2||(!j.taken&&j.blue&&abs(step/2*period-j.blueAt)<.005);
+ surfNote(time,157,.17,target?.114:.084,'sine',49);
+ if(beat%2){
+  surfNote(time,410,.077,.029,'triangle',246);
+  surfNote(time+.011,666,.053,.018,'sine',492)
+ }else{
+  surfNote(time+.014,pitch(chord[0]),period*.98,.075,'triangle');
+  surfNote(time+.025,pitch(chord[2]),period*1.23,.024)
+ }
+ if(pick){
+  const hz=pitch(chord[pick]),bell=map===0||map===2||map===5;
+  surfNote(time+.005,hz,period*(bell?1.14:.83),target?.048:.039,bell?'sine':'triangle');
+  surfNote(time+.007,hz*(bell?2.007:1.004),period*(bell?.34:.71),bell?.012:.008)
+ }
+}
+function rhythmFrame(){
+ if(mode!=='air'||!sound||!audio||audio.state!=='running'||document.hidden){
+  rhythmReset();return
+ }
+ const j=jump;
+ if(!j?.beats)return;
+ if(!surfBus){
+  surfBus=audio.createGain();
+  surfBus.connect(audio.destination)
+ }
+ if(surfJump!==j){
+  const continuing=run.hits>0&&surfJump;
+  surfBeat=continuing?(surfBeat+surfJump.beats)%16:0;
+  // A late-but-valid tap may arrive after we scheduled the final downbeat.
+  surfStep=continuing&&surfStep>2*surfJump.beats?1:0;
+  surfJump=j
+ }
+ const period=j.duration/j.beats,now=audio.currentTime;
+ const lead=min(.058,(audio.outputLatency||0)+(audio.baseLatency||0));
+ while(surfStep<=2*j.beats){
+  const until=surfStep*.5*period-j.time;
+  if(until>.045+lead)break;
+  if(until>-.079)surfTick(now+max(.002,until-lead),surfStep,period,j);
+  surfStep++
+ }
+}
+function rhythmGuide(p,j){
+ if(!j.beats||mode!=='air')return;
+ const beat=j.duration/j.beats,blue=j.blue&&!j.taken;
+ const left=((blue?j.blueAt:j.duration)-j.time)/beat;
+ if(left>1.24||left<-.1)return;
+ const x=blue?p.x+(j.blue-p.u)*j.distance*1.74:p.rx;
+ const y=blue?position(j.blueAt).y:p.ry;
+ const R=blue?j.span*j.distance*1.74:j.radius-10;
+ const tint=blue?'#79ffff':'#ffeb73',sweep=clamp(left);
+ // The two notes touch the rim on the cue, even when the audio is muted.
+ begin(x,y,1,0,blue?1:H/820);
+ c.globalAlpha=clamp((1.24-left)*4)*clamp((left+.1)*10);
+ for(const side of [-1,1]){
+  const dx=side*(R+15+32*sweep),dy=R*(.22-.48*sweep);
+  const size=1.13+.29*(1-sweep);
+  begin(dx,dy,size,-.07);
+  path('M-2 1V-11Q6 -10 8 -4L2 -6V2Q1 7 -5 7C-12 7 -10 0 -2 1Z',tint,'#153b68',2.1);
+  oval(-5,3,2,1,'#fff');
+  end()
+ }
+ end()
+}
 function whistle(perfect=0){
  const key=440*2**(min(perfect,10)/12);
  tone(225,618,.18,.037);
@@ -597,7 +781,7 @@ function resize(){
 function view(id=''){
  $('night').hidden=mode!=='show';$('home').hidden=mode!=='home';$('play').hidden=!['air','hold','paused','countdown'].includes(mode);
  $('modal').hidden=!id;
- for(let panel of ['rules','stop','result','card'])$(panel).hidden=panel!==id
+ for(let panel of ['rules','stop','result','card','board'])$(panel).hidden=panel!==id
 }
 function home(){
  layers=[];nightPlate=null;mode='home';jump=null;run=null;seaX=0;skin=0;won=false;
@@ -606,8 +790,40 @@ function home(){
  $('record').parentElement.style.fontSize=(String(best).length+String(endBest).length>11?'.74em':'.84em');
  soundIcon();view()
 }
-const zones=['欢乐港湾 · 湾区之光','深圳湾大桥','人才公园 · 星光桥'];
-const beacons=[0,0,.43,0,.51,.35,0,.56,.39,0,.54,0];
+const zones=['欢乐港湾·湾区之光','深圳湾大桥','人才公园·星光桥','深圳湾·日落海岸','盐田·背仔角灯塔','盐田港·远洋巨轮','福田·市民中心'];
+const skies=[0,1,2,0,0,1,2];
+let deck=[],lastMap=-1;
+function nextMap(){
+ // Start at the title panorama. Deal every other view before refilling the bag.
+ if(!deck.length){
+  deck=[0,1,2,3,4,5,6];
+  for(let i=6;i>0;i--){
+   const j=floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]
+  }
+  const swap=lastMap<0?deck.indexOf(3):deck[6]===lastMap?0:6;
+  [deck[6],deck[swap]]=[deck[swap],deck[6]]
+ }
+ return lastMap=deck.pop()
+}
+function makePhrase(k){
+ const pick=a=>a[floor(Math.random()*a.length)];
+ // Two light notes and one fast descent in each four-wave phrase after the intro.
+ const pattern=k===0?[0,0,1,2]:pick([[1,0,2,0],[0,1,0,2],[2,0,0,1],[0,2,1,0]]);
+ const roles=pattern.map((v,i)=>v?{beats:3,blueBeat:k===0&&i===2?1:v}:{beats:3,blueBeat:0});
+ if(k){
+  const rests=[0,1,2,3].filter(n=>!pattern[n]);
+  const fast=pick(rests);
+  roles[fast].beats=2;roles[fast].gust=true;
+  if(k>=12){
+   const blue=pick([0,1,2,3].filter(n=>pattern[n]));
+   roles[blue]={beats:2,blueBeat:1};
+   if(k>=36)roles[rests.find(n=>n!==fast)].beats=2
+  }
+ }
+ const level=min(1,k/(run.endless?60:84));
+ const bpm=round(114+level*29+(k?pick([0,2,4]):0));
+ return {map:nextMap(),roles,bpm,phase:Math.random()*tau}
+}
 let lightBest=clamp(parseInt(read('lights'),10)||0,0,6),mist=0;
 function hud(){
  const i=run.hits%stage;
@@ -616,7 +832,7 @@ function hud(){
  $('total').style.fontSize=min(1,5/String(run.score).length)+'em';
  $('waves').textContent=run.endless?'∞ '+(run.hits+1)+' 浪':(run.hits+1)+' / '+(floor(run.hits/stage)+1)*stage+' 浪';$('meter').style.width=(i/stage*100)+'%';
  $('total').textContent=run.score;$('chain').textContent=run.combo>=2?'完美 × '+run.combo:'';
- $('place').textContent=zones[floor(i/4)];
+ $('place').textContent=zones[jump.map];$('tempo').textContent='♫ '+jump.bpm;
  $('lights').innerHTML=Array.from({length:6},(_,k)=>'<i class="'+(k<run.lit?'on':k===run.lit&&jump.blue&&!jump.taken?'now':'')+'"></i>').join('');
  $('lightCount').textContent=run.lit+'/6'
 }
@@ -628,9 +844,10 @@ function addScore(points){
  }else if(run.score>best){best=run.score;stored=save('record',best)}
 }
 function start(keep=false,endless=false){
+ rhythmReset();
  initSound();
  if(!keep){
-  run={endless,score:0,hits:0,combo:0,perfect:0,max:0,previous:endless?endBest:best,previousWaves:waveBest,lights:0};
+  run={endless,score:0,hits:0,combo:0,perfect:0,max:0,sync:0,previous:endless?endBest:best,previousWaves:waveBest,lights:0};
   seaX=0;stored=true
  }
  if(!keep)layers=[];
@@ -638,29 +855,25 @@ function start(keep=false,endless=false){
  fx=[];trail=[];notice=null;transition=shake=flash=0;won=false;settled=false;
  lastTime=performance.now();mode='air';view();nextHop(.76);whistle();hud();hint()
 }
-const heights=[.683,.72,.643,.705,.665,.71,.625,.69,.645,.72,.68,.638];
-const hang=[1.58,1.51,1.62,1.41,1.52,1.43,1.23,1.46,1.36,1.14,1.3,1.33];
 function nextHop(origin,flip=false){
- const k=run.hits,section=floor(k/stage),i=k%stage;
- // Identical wave numbers give every player the same weather. The rhythm
- // varies across laps, while the maximum wind speed and ring size are bounded.
- const level=run.endless?min(1,k/60):min(1,k/84);
- const rhythm=sin(k*37.54+section*3.21);
- let blue=beacons[i];
- if(blue&&section)blue=.465+.12*rhythm;
- const gust=!blue&&(k===6||k===9||k>11&&(i===6||i===9||i!==0&&rhythm>.21-level*.42));
- const speed=gust?.14+.06*level:0;
- let duration=section?1.205-.23*level+rhythm*.137+(blue?.11:0):hang[i]-min(.136,k*.017);
- if(run.endless&&k>=3&&!section)duration-=.04;
- duration=max(.945,duration);
- const height=section?.223+.032*cos(k*4.23):[.221,.261,.214,.267,.216,.224,.237,.21,.224,.22,.224,.21][i];
- const goal=section?.67+sin(k*2.7)*.041:heights[i];
- const distance=section?274+22*rhythm:260+22*sin(k*7.8);
- const wave=k<3?0:(i<4?.03:i<8?.058:.049)+level*.009;
+ const k=run.hits,i=k%stage;
+ if(k%4===0){
+  run.phrase=makePhrase(k);
+  skin=skies[run.phrase.map]
+ }
+ const {map,roles,bpm,phase}=run.phrase;
+ const {beats,blueBeat,gust=false}=roles[k%4];
+ const level=min(1,k/(run.endless?60:84)),beat=60/bpm;
+ const blue=blueBeat/beats, speed=gust?.14+.06*level:0;
+ const duration=beats*beat;
+ const height=k<3?[.221,.261,.214][k]:(beats===2?.20:.235)+.023*cos(k*4.23+phase);
+ const goal=k<3?[.683,.72,.643][k]:.671+.043*sin(k*2.7+phase);
+ const distance=k<3?260+22*sin(k*7.8):263+20*sin(k*37.54+phase);
+ const wave=k<3?0:([.032,.056,.044,.033,.058,.049,.04][map]+level*.009);
  const radius=max(53,77-min(21,k*2.15)-level*3);
- jump={origin,goal,duration,height,distance,time:0,radius,
+ jump={origin,goal,duration,height,distance,time:0,radius,map,bpm,beats,blueAt:beat*blueBeat,
        center:max(20,34-k*1.34),flip:flip&&!blue,lesson:!trained&&!k,
-       wave,rate:4.67+level*1.1,phase:k*2.64,blue,span:max(.066,.121-k*.0046),i,gust,speed};
+       wave,rate:4.67+level*1.1,phase:phase+k*2.64,blue,span:max(.066,.119-k*.0046),i,gust,speed};
  player=position(0)
 }
 // A boost adds an upward impulse. Its second parabola intersects the moving
@@ -692,11 +905,14 @@ function catchLight(){
  }
  j.base=j.duration;
  j.boost={at:j.time,u:p.u,origin:p.y/H,arch:clamp(.108+(p.y/H-.44)*.26,.087,.15)};
- j.duration+=.23;
- j.radius-=6;run.lit++;run.lights++;addScore(300);
+ j.duration+=j.duration/j.beats;j.beats++;
+ const sync=abs(j.time-j.blueAt)<=.046;
+ if(sync)run.sync++;
+ const gain=sync?350:300;
+ j.radius-=6;run.lit++;run.lights++;addScore(gain);
  const unlocked=run.lit>lightBest&&run.lit%2===0;
  if(run.lit>lightBest){lightBest=run.lit;save('lights',lightBest)}
- mist=1;notice={t:0,blue:true,gain:300};
+ mist=1;notice={t:0,blue:true,sync,gain};
  burst(p.x,p.y,25,['#9fffff','#3cb8ff','#ffffff'],.58,'spark');
  [660,988,1320].forEach((f,i)=>tone(f,f*1.05,.22,.048,i*.065));
  j.unlocked=unlocked;hud();hint()
@@ -706,13 +922,13 @@ function hint(){
  if(mode==='hold')prompt='就是现在！点一下，再起飞';
  else if(mode==='air'){
   if(!run.hits)prompt=jump.lesson?'等小獭落进金圈':'落进金圈时，轻点屏幕';
-  else if(run.hits===1)prompt='下一浪有蓝圈，飞进去时多点一下';
+  else if(run.hits===1)prompt='音符合拢时点，下一浪还有蓝圈';
   else if(jump.skipped)prompt='错过蓝光，接着踩金圈';
   else if(jump.boost)prompt=jump.unlocked?'解锁「'+names[1+run.lit/2]+'」 · 记得踩金圈':'借力再飞！落进金圈再点';
-  else if(jump.blue)prompt='进蓝圈点一下抢光，金圈再点';
-  else if(jump.i===3&&!jump.gust)prompt='前方大桥，金圈会随浪起伏';
-  else if(jump.i===6&&!jump.gust)prompt='看准起伏，落进金圈时点';
-  else if(jump.gust)prompt='双箭头！疾风浪落得更快';
+  else if(jump.blue)prompt=jump.blueAt*2>jump.duration?'第 2 拍抢蓝光，落入金圈再点':'第 1 拍抢蓝光，落入金圈再点';
+  else if(jump.i===3&&!jump.gust)prompt='音符碰到圈边，跟拍再加 50 分';
+  else if(jump.i===6&&!jump.gust)prompt='看准音符，跟上鼓点';
+  else if(jump.gust)prompt='双箭头 · 两拍落圈！';
   else if(jump.i===9&&!run.endless)prompt='再过 3 浪，点亮人才公园';
   else if(!jump.i)prompt=run.endless?'已过 '+run.hits+' 浪 · '+$('windLevel').textContent+'来袭':'新一程，海风加速了'
  }
@@ -734,7 +950,7 @@ function tap(){
  if(mode==='show'){changeShape();return}
  if(mode!=='air'&&mode!=='hold')return;
  let p=player,j=jump;
- if(j.blue&&p.u<.735){
+ if(j.blue&&p.u<max(.735,j.blue+j.span)&&p.gap>j.radius){
   if(!j.taken&&p.u>=.13)catchLight();
   return
  }
@@ -745,10 +961,12 @@ function tap(){
  run.combo=perfect?run.combo+1:0;
  if(perfect)run.perfect++;
  run.max=max(run.max,run.combo);
- let gain=100+50*min(run.combo,10);run.hits++;addScore(gain);
+ const sync=mode!=='hold'&&abs(j.time-j.duration)<=.046;
+ if(sync)run.sync++;
+ let gain=100+50*min(run.combo,10)+(sync?50:0);run.hits++;addScore(gain);
  whistle(run.combo);
  shake=perfect?4:2;flash=perfect?.23:0;
- notice={t:0,perfect,gain,combo:run.combo};
+ notice={t:0,perfect,sync,gain,combo:run.combo};
  burst(p.x,p.y+22,28,['#ffffff','#9ffff7','#51e4ff']);
  if(perfect)burst(p.x,p.y,13,['#ffce26','#fffed7'],.77,'spark');
  if(!run.endless&&run.hits%stage===0){
@@ -778,10 +996,16 @@ function result(){
  $('best').textContent=(stored?'本机最高分  ':'本次最高分（存储不可用） ')+(run.endless?endBest+' · 最远 '+waveBest+' 浪':best);
  $('count').textContent=run.hits;$('great').textContent=run.perfect;$('max').textContent=run.max;
  $('retry').textContent=won?'继续挑战':'再来一局';
- $('extra').textContent='共抢到 '+run.lights+' 束蓝光 · 加分 '+run.lights*300;
+ $('extra').textContent='蓝光 '+run.lights+' 束 · 合拍 '+run.sync+' 次 · 奖励 '+(run.lights*300+run.sync*50);
+ $('rankLink').hidden=!run.endless;
+ if(run.endless){
+  updateRankLink();
+  if(!run.checkedRank&&joined&&endBest>0){run.checkedRank=true;syncRanks()}
+ }
  $('replayShow').textContent=won?'回看无人机秀':'看人才公园无人机秀'
 }
 function pause(){
+ rhythmReset();
  if(!['air','hold','countdown'].includes(mode))return;
  if(mode!=='countdown')pausedFrom=mode;
  $('pauseTitle').textContent=run.endless?'无限模式 · 暂停':'闯关模式 · 暂停';
@@ -831,7 +1055,7 @@ function update(dt){
  if(notice&&(notice.t+=dt)>.78)notice=null;
  shake=max(0,shake-dt*25);flash=max(0,flash-dt);
  mist=max(0,mist-dt*1.45);
- skin=lerp(skin,min(2,jump.i/3.65),min(1,dt*2.8))
+ // The current four-wave phrase owns the backdrop and tempo.
 }
 
 function surface(){
@@ -1086,14 +1310,186 @@ function showPark(k,t){
   oval(X,lerp(y,H,v),2+rng()*(11+v*25),.48+rng(),(i%4?col:'#ff90af')+(i%3?'72':'de'))
  }
 }
-function scenery(t){
- let j=jump,i=j.i,at=horizon;
- if(i<4)bayWheel(W*.72,at-82,1,t);
- else if(i<8)crossing(W*.49,at,1.14,t);
- else{
-  const k=[0,2,3,6][i-8];
-  spring(W*.82,at,.9,t,k);parkBridge(at,t,k);
+// Seven views of the bay share the water renderer. Keep the detailed
+// architecture on the cached panorama and animate its highlights in front.
+const coastColors=[
+ ['#0878cc','#0ab5f0','#5fe2fc','#b7ffff','#bdfaf3','#a1efef','#42ead8','#00c5b0','#087fa6','#073978'],
+ ['#4c3087','#ae4282','#fb7666','#ffb851','#ffc863','#ff8a42','#ef916a','#b45983','#4b357c','#1b2463'],
+ ['#060f35','#14226b','#343c99','#652f9f','#cb42a7','#fc817f','#432594','#172364','#081844','#020e2e']
+];
+function coastBackdrop(map,rng){
+ if(map===6){futianTowers(rng);return}
+ let bays=map===4?['#77c9d4','#499fbc','#227f91','#185f77']:['#ce6581','#ac4a71','#7c3c71','#663562'];
+ for(let k=0;k<4;k++){
+  c.beginPath();c.moveTo(-14,horizon);
+  for(let x=-14;x<W+15;x+=10){
+   let h=94-19*k+25*sin(.015*x+k*2.12)+11*sin(.037*x-k)+9*rng();
+   let valley=.44+.55*min(1,abs(x-W*.47)/152);
+   c.lineTo(x,horizon-h*valley)
+  }
+  c.lineTo(W+15,horizon);style(bays[k]);
  }
+ if(map===4){
+  begin(W*.75,horizon);
+  // White rail leading from the bluff to the beacon.
+  rect(12,-40,W,-4,'#fffad9');rect(12,-25,W,8,'#224061');
+  for(let x=29;x<W;x+=15)rect(x,-41,2,16,'#ecfffe');
+  path('M-92 0L-64 -12 -43 -33 -10 -41 31 -34 68 -23 106 -28 167 -21 220 0Z','#213e61');
+  for(let j=0;j<28;j++){
+   let x=-80+j*8,y=-5-20*max(0,1-abs(x)/80)-rng()*7;
+   poly([x,y,x+11,y-9,x+21,y-4,x+14,y+3],j%3?'#438977':'#62bc81');
+   poly([x,y,x+14,y+3,x+9,1,x-4,1],j%2?'#2e6375':'#173f63')
+  }
+  begin(0,-36);
+  let edge='#3c4264';
+  path('M-28 2L-17 -121H17L28 2Z','#fffbe9',edge,3);
+  path('M-26 -24L-24 -50H24L26 -24Z M-21 -76L-19 -100H19L21 -76Z','#fa4e39');
+  path('M4 -120L17 -120 28 1H0Z','#2015533c');
+  for(let i=0;i<4;i++)rect(-5,-110+25*i,7,9,edge);
+  path('M-26 -121H26L20 -111H-20Z','#d92b3c',edge,2.7);
+  rect(-15,-148,30,26,edge);rect(-11,-144,22,18,'#ffeb87');
+  for(let i=-3;i<=3;i++)line(8*i,-134,8*i,-122,edge,2);
+  line(-26,-133,26,-133,edge,2);
+  path('M-22 -147Q0 -178 22 -147Z','#e53b3b',edge,3);
+  line(0,-161,0,-175,edge,2);dot(0,-176,3,'#ffe669');
+  end();end()
+ }else{
+  for(let x=-62;x<W+98;x+=130)portCrane(x,horizon,.56+.17*rng(),'#72355e');
+  portCrane(W*.34,horizon,.86,'#60305a');
+  portCrane(W*.79,horizon,1.09,'#382859');
+  rect(0,horizon-12,W,12,'#372457');
+  for(let i=0;i<W;i+=12)dot(i,horizon-11,1.55,'#ffda69')
+ }
+}
+function portCrane(x,y,s,metal){
+ begin(x,y,s);
+ for(let d of [-1,1]){
+  line(d*34,0,d*16,-122,metal,7);
+  line(d*30,-14,-d*18,-97,metal,2);
+  line(d*15,-92,d*9,-170,metal,5);
+  line(8,-165,d*17,-95,metal,2.5);
+ }
+ for(let j=0;j<3;j++)line(-15,-167,-118+j*34,-112,metal,1.7);
+ line(-17,-167,66,-112,metal,2);rect(-20,-171,32,8,metal);
+ rect(-127,-117,206,9,metal);rect(-125,-117,203,2,'#ffba74');
+ rect(15,-134,31,16,metal);
+ rect(20,-132,13,4,'#ffd977');
+ rect(-66,-111,18,11,metal);dot(-57,-106,2.2,'#fff89a');
+ for(let i=-122;i<80;i+=16)dot(i,-113,1.3,'#ffd088');
+ dot(-17,-173,2.7,'#ffb038');
+ end()
+}
+function cargoBox(x,y,col){
+ rect(x,y,23,11,'#30255c');rect(x+1,y+1,21,9,col);
+ for(let i=4;i<22;i+=4)rect(x+i,y+2,1,7,'#381f4f52');
+ rect(x+1,y+1,21,1,'#fff6c14f')
+}
+function portTraffic(t){
+ for(let [x,s] of [[W*.34,.86],[W*.79,1.09]]){
+  begin(x,horizon,s);
+  let y=-86+sin(t*1.95+x)*12;
+  line(-64,-101,-64,y,'#4c294c',1.6);line(-50,-101,-50,y,'#4c294c',1.6);
+  cargoBox(-68,y,'#ffc142');spark(-17,-173,5+sin(t*4+x)*3,'#ffe998');end()
+ }
+ let x=W*.51+min(128,W*.23)*sin(t*.23),y=horizon+15+sin(t*2)*1.5;
+ begin(x,y,1.02);
+ oval(0,2,132,5,'#ffdeab88');oval(1,5,117,4,'#74296185');
+ path('M-108 -24L78 -24 112 -33 97 -4 82 1 -98 1Z','#262052','#171941',2);
+ path('M-102 -9H97L88 -1H-97Z','#d44c40');
+ path('M-98 -24L-98 -58H-102V-67H-71V-58H-76V-24Z','#ffeed5','#292053',2);
+ rect(-99,-64,26,5,'#404374');rect(-96,-53,12,3,'#404374');
+ rect(-91,-83,3,17,'#282044');dot(-90,-84,2.2,'#fffcd7');
+ for(let i=0;i<7;i++){
+  for(let j=0;j<2+(i%3===1);j++)cargoBox(-74+i*23,-35-j*11,['#d85148','#fc9835','#29b2bf','#19a6a3','#ba465f'][(i*3+j)%5]);
+ }
+ for(let i=-95;i<=95;i+=12)dot(i,-19,1.3,'#ffc476');
+ for(let i=0;i<8;i++)oval(-96-(i*21+t*50)%82,2+i*.76,10,1.2,'#fffad29d');
+ end()
+}
+function lighthouseGleam(t){
+ const x=W*.75,y=horizon-171;
+ begin(x,y,1,sin(t*1.6)*.17);
+ const ray=c.createLinearGradient(-305,0,0,0);
+ ray.addColorStop(0,'#fffbd800');ray.addColorStop(1,'#ffffaad6');
+ poly([-5,3,-305,44,-305,-32,-5,-3],ray);
+ glow(0,0,40+sin(t*3)*12,'#fff5a5cd');spark(0,0,9+sin(t*3)*5);end();
+ for(let i=0;i<15;i++){
+  let f=(t*.69+i*.156)%1;
+  let px=x-92+10*sin(i*1.58)-15*f;
+  oval(px,horizon-35*4*f*(1-f)*(.65+.36*cos(i*3)),1.9,3.9,'#ebffff')
+ }
+ oval(x,horizon+2,101+sin(t*3)*6,2,'#d2fff4')
+}
+function futianTowers(rng){
+ const y=horizon;
+ for(let k=0;k<2;k++)for(let x=-6;x<W;){
+  let w=14+23*rng(),h=(42+rng()*130)*(.52+min(1,abs(x-W/2)/190))*(k?.48:.83);
+  let neon=['#ff75b7','#86fbff','#e4a8ff','#ffc182'][floor(rng()*4)];
+  rect(x,y-h,w,h,k?'#141558':'#392f88');rect(x+4,y-h-5,w*.5,5,'#3b2873');
+  rect(x,y-h,w,1.8,neon);rect(x,y-h,1.6,h,neon);
+  for(let j=y-h+5;j<y;j+=4){
+   rect(x+3,j,w-6,1.5,neon+(rng()<.18?'ba':'41'))
+  }
+  x+=w+4*rng()
+ }
+ // Tapered silver tower with a faceted crown.
+ begin(W*.81,y,1.07);
+ path('M-26 0L-19 -152 -9 -199 0 -233 9 -199 19 -152 26 0Z',grad(-233,0,'#c4faff','#245aca','#302076'),'#a6ebff',2.2);
+ for(let i=-2;i<=2;i++){
+  line(0,-230,i*8,-151,'#adfcff',1.4);line(i*8,-151,i*11,0,'#82d8ff',1.3)
+ }
+ for(let i=-148;i<0;i+=5)rect(-17,i,34,1.4,'#a5f9ff9a');
+ path('M0 -228L-17 -152 0 -135 17 -152Z','#1e40c8c0','#dfffee',1.5);
+ line(0,-240,0,-137,'#c9ffff',1.5);spark(0,-237,7);end()
+}
+function civicLights(t){
+ const y=horizon,center=W/2;
+ for(let i=-4;i<=4;i++){
+  let x=center+45*i,tip=x+97*sin(t*.75+i*1.2),col=i%2?'#fe66af':'#67eeff';
+  poly([x,y-8,tip-19,y-270,tip+19,y-270],grad(y-265,y,col+'00',col+'58'));
+  for(let j=0;j<8;j++){
+   let a=(t*.42+j*.128+i*.37)%1;
+   oval(x+6*sin(t*4+j),y+4+a*139,7+6*a,1.45,col+'88')
+  }
+ }
+ begin(center,y,min(1.35,W*.00222));
+ rect(-174,-43,348,39,'#1b2471');
+ for(let i=-164;i<166;i+=8)rect(i,-47,4,39,i%3?'#36b4ee':'#ffffc1');
+ for(let s of [-1,1]){
+  let x=s*48;
+  rect(x-26,-80,52,76,s<0?'#e84246':'#f29826');
+  if(s<0)oval(x,-80,26,5,'#ff9164');
+  else rect(x-26,-83,52,5,'#ffd564');
+  rect(x-22,-78,5,72,s<0?'#ff8968':'#ffdf4c');
+  for(let j=-66;j<-6;j+=5)rect(x-23,j,46,1.1,'#ffffbda3')
+ }
+ path('M-202 -91Q-150 -58 -73 -61Q0 -66 73 -61Q150 -58 202 -91L191 -71Q154 -45 73 -46Q0 -53 -73 -46Q-154 -45 -191 -71Z',grad(-86,-45,'#17cbfb','#0f73cb','#17347a'),'#08225e',2);
+ path('M-202 -92Q-156 -59 -74 -61Q0 -67 74 -61Q157 -59 202 -92',null,'#93fcff',4);
+ for(let i=-5;i<6;i++){
+  let x=i*34,y=-60-29*(abs(i)/5)**4;
+  dot(x,y,1.7,'#fcffeb');
+  if(sin(t*3+i)>.4)spark(x,y,5,'#fff9ae')
+ }
+ rect(-210,-7,420,7,'#190f4b');rect(-210,-7,420,1.8,'#ff84c9');end()
+}
+function coastFrame(t){
+ // Preserve the opening illustration, leaving the central flight path open.
+ let k=min(1.42,W*.0021);
+ palm(-13,-21,1,k);palm(W+16,-27,-1,k*1.13);
+ let swell=sin(t*2.44),s=min(1.16,W*.00143);
+ curl(s*233,H*.909+4*swell,s);curl(W-s*227,H*.932-5*swell,-s);
+ foliage(-5,H-4,k*.88);foliage(W+3,H-4,-k*.93)
+}
+function scenery(t){
+ const i=jump.i,at=horizon,map=jump.map??floor(i/4);
+ if(map===0)bayWheel(W*.72,at-82,1,t);
+ else if(map===1)crossing(W*.49,at,1.14,t);
+ else if(map===2){
+  const k=[0,2,3,6][i%4];
+  spring(W*.82,at,.9,t,k);parkBridge(at,t,k)
+ }else if(map===4)lighthouseGleam(t);
+ else if(map===5)portTraffic(t);
+ else if(map===6)civicLights(t)
 }
 
 
@@ -1203,9 +1599,10 @@ function drawGame(){
  begin(W*.5,H*.55,1.026+.026*lift);
  c.translate(-W*.5+sin(seaX*.0022)*5,-H*.55+lift*8);
  sea(n,skin-n);scenery(clock);end();surface();
- if(j.i>=8&&mode!=='celebrate'){
+ if(j.map===3)coastFrame(clock);
+ if(j.map===2&&mode!=='celebrate'){
   const id=run.lit<2?0:min(4,1+floor(run.lit/2));
-  formation(id,-1,(j.i-8+j.time)*1.7,W/2,H*.226,.54,clock,true)
+  formation(id,-1,(j.i%4+j.time)*1.7,W/2,H*.226,.54,clock,true)
  }
  begin(shake*sin(148*clock),.6*shake*cos(124*clock));
  let active=['air','hold','paused','countdown'].includes(mode);
@@ -1223,7 +1620,7 @@ function drawGame(){
   }
   oval(p.rx,water+2,62+sin(clock*3)*7,6,null,'#fff6acbc',2);
   oval(p.rx,water+4,44,3,'#ffdf885e');
-  ring(p,j);lightGate(p,j)
+  rhythmGuide(p,j);ring(p,j);lightGate(p,j)
  }
  if(active&&run.combo>1){
   for(let i=0;i<6;i++){
@@ -1261,9 +1658,9 @@ function drawGame(){
  if(notice&&mode!=='celebrate'){
   let a=notice;
   c.globalAlpha=clamp((.78-a.t)*6);
-  if(j.i>=8)begin(W/2+min(112,W*.26),H*.348-11*a.t,.71,-.06);
+  if(j.map===2)begin(W/2+min(112,W*.26),H*.348-11*a.t,.71,-.06);
   else begin(W/2,H*.213-23*a.t,1+.18*sin(clamp(a.t*5)*pi),-.06);
-  label((a.blue?'追光！':a.perfect?'完美！':'踩中！')+' +'+a.gain,0,0,29,a.blue?'#95ffff':a.perfect?'#fff468':'white','#153562',7);
+  label((a.sync?(a.blue?'追光合拍':'踩准节拍'):a.blue?'追光！':a.perfect?'完美！':'踩中！')+' +'+a.gain,0,0,29,a.blue?'#95ffff':a.perfect?'#fff468':'white','#153562',7);
   end();c.globalAlpha=1
  }
  if(mode==='hold'){
@@ -1283,6 +1680,7 @@ function frame(now){
  else{
   // Small substeps keep collision and splash timing independent of refresh rate.
   for(let left=dt;left>0;left-=1/120)update(min(left,1/120));
+  rhythmFrame();
   if(mode==='show')nightFrame(0);else drawGame()
  }
  requestAnimationFrame(frame)
@@ -1295,7 +1693,7 @@ function makePostcard(){
  try{
   W=640;H=380;D=2;horizon=247;
   c=sheet.getContext('2d');c.scale(2,2);c.lineJoin=c.lineCap='round';
-  c.drawImage(paintSky(min(2,floor(run.hits/6))),0,0,W,H);
+  c.drawImage(paintSky(skin,jump?.map<3,jump?.map??3),0,0,W,H);
   palm(-15,-22,1,.94);
   curl(143,302,.92);
   otter(164,224,.98,-.22,.44,.55);
@@ -1311,7 +1709,7 @@ function makePostcard(){
   line(370,230,607,230,'#7aacc8',1.6);
   label('完美 '+run.perfect+' 次',X,259,21,'#e5f8ff');
   label('最高 '+run.max+' 连击',X,291,21,'#e5f8ff');
-  label('蓝光 × '+run.lights+'  ·  +'+run.lights*300,X,341,21,'#76faff');
+  label('蓝光 × '+run.lights+'  ·  合拍 × '+run.sync,X,341,21,'#76faff');
  }finally{c=prev;W=oldW;H=oldH;D=oldD;horizon=oldSea}
  const img=$('postcard');
  img.src=sheet.toDataURL('image/png');
@@ -1327,12 +1725,217 @@ $('download').onclick=()=>{
  document.body.append(a);a.click();a.remove();
  $('notice').textContent='若没有下载，请长按成绩图保存'
 };
+
+// Only the public board ID ships with the game. The name and personal best
+// are the only player fields sent. Never promote scores from an invitation.
+const leaderboard='https://api.nostalgic.llll-ll.com/ranking',boardId='jeff931746-creator-24c80a8a';
+const gameURL=location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):'https://jeff931746-creator.github.io/bay-bounce-shenzhen/';
+const screenName=/^[\u3400-\u9fffA-Za-z0-9_]{1,8}$/u;
+const validName=n=>typeof n==='string'&&screenName.test(n);
+const validScore=s=>Number.isSafeInteger(s)&&s>0&&s<=999999950&&s%50===0;
+let nick=read('nick');
+if(!validName(nick)){
+ const [a,b]=crypto.getRandomValues(new Uint32Array(2));
+ nick=['小獭','海风','白鹭','贝壳','海星','小浪'][a%6]+b.toString(36).toUpperCase().padStart(4,'0').slice(-4);
+ save('nick',nick)
+}
+const to64=value=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(value)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function from64(data){
+ return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(data.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))
+}
+function mergeScores(rows){
+ const bests=new Map();
+ for(const e of rows){
+  if(!Array.isArray(e)||!validName(e[0])||!validScore(e[1]))continue;
+  if(!bests.has(e[0])||bests.get(e[0])<e[1])bests.set(e[0],e[1])
+ }
+ return [...bests].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en')).slice(0,100)
+}
+function readRows(key){
+ try{return mergeScores(from64(read(key)))}catch{return []}
+}
+let rivals=readRows('offlineRanks'),serverRows=readRows('rankCache'),sharedBy='',inviteError=false;
+let joined=read('joinRank')===nick,sent=read('rankName')===nick?Number(read('sentBest'))||0:0;
+let pendingName=read('pendingNick'),pendingScore=Number(read('pendingScore'))||0,inviteScore=0;
+let busy=false,online=false,checked=false,followUp=false,rankError='',lastSubmit=0,lastPoll=0;
+function localRows(){return mergeScores([...serverRows,...rivals.filter(r=>r[0]!==nick),[nick,endBest]])}
+function collectLink(){
+ inviteError=false;sharedBy='';inviteScore=0;
+ if(!location.hash.startsWith('#rank='))return;
+ const data=location.hash.slice(6);
+ if(!data)return;
+ try{
+  if(data.length>2800)throw Error();
+  const [who,points,...rows]=from64(data);
+  if(!validName(who)||!(points===0||validScore(points)))throw Error();
+  sharedBy=who;inviteScore=points;
+  rivals=mergeScores([...rivals,[who,points],...rows]).filter(row=>row[0]!==nick);
+  save('offlineRanks',to64(rivals))
+ }catch{inviteError=true}
+}
+function rankURL(){
+ const extra=online||!checked?[]:localRows().filter(r=>r[0]!==nick).slice(0,18);
+ return gameURL+'#rank='+to64([nick,endBest,...extra])
+}
+function ranked(rows){
+ let rank=0;
+ return rows.map(([name,score],i)=>{
+  if(!i||score!==rows[i-1][1])rank=i+1;
+  return {name,score,rank}
+ })
+}
+function updateRankLink(){
+ const mine=sent&&ranked(serverRows).find(r=>r.name===nick);
+ $('rankLink').textContent=online&&mine?'无限榜 · 第 '+mine.rank+' 名':!joined&&endBest&&!sent?'上榜 / 看排名':joined&&sent<endBest?(busy?'正在上榜…':'无限榜 · 待同步'):'查看无限榜'
+}
+function setRankMsg(msg){$('rankStatus').textContent=msg}
+function renderRanks(){
+ updateRankLink();
+ if($('board').hidden)return;
+ const local=!online&&checked,rows=ranked(local?localRows():serverRows);
+ const mine=rows.find(r=>r.name===nick&&(sent||local&&endBest));
+ $('challenge').hidden=!online||!inviteScore||sharedBy===nick||rows.some(r=>r.name===sharedBy);
+ $('challenge').textContent=sharedBy+' 邀你挑战 '+inviteScore+' 分 · 分享成绩';
+ $('nick').textContent=nick;
+ $('myRank').textContent=mine?(local?'离线 ':'')+'第 '+mine.rank+' 名':busy?'查询中':joined&&sent<endBest?'待同步':online&&sent?'榜外':'未上榜';
+ $('myBest').textContent='本机最高分  '+endBest;
+ $('editName').hidden=!!sent||joined;
+ $('refreshRank').disabled=busy;
+ $('toggleRank').disabled=busy||!$('nickEdit').hidden;
+ $('toggleRank').textContent=joined?'关闭同步':endBest?'公开上榜':'开启上榜';
+ $('toggleRank').setAttribute('aria-pressed',String(joined));
+ $('rankPrivacy').textContent=joined?'新纪录自动上榜。关闭同步后保留已上榜的成绩。':'仅向 Nostalgic 公开昵称和最高分，上榜后锁定昵称，破纪录自动同步。';
+ const list=$('rankList'),top=list.scrollTop;
+ list.replaceChildren();
+ if(!rows.length){
+  const blank=document.createElement('div');blank.id='rankEmpty';blank.textContent=busy?'正在读取榜单…':'还没有成绩，来抢第一名吧！';list.append(blank)
+ }
+ for(const row of rows){
+  const line=document.createElement('div'),number=document.createElement('em'),handle=document.createElement('span'),points=document.createElement('b');
+  const me=row===mine,host=!me&&row.name===sharedBy;
+  line.className='rankRow'+(me?' mine':host?' invite':'');
+  number.textContent=row.rank;
+  if(row.rank<=3)number.className='medal m'+row.rank;
+  handle.textContent=row.name+(me?' · 我':host?' · 邀请人':'');
+  points.textContent=row.score;
+  line.append(number,handle,points);list.append(line)
+ }
+ list.scrollTop=top;
+ $('rankHint').textContent=(local?'离线快照':online?'全服前 100 名':'正在连线')+' · 同昵称取最高分 · 同分并列';
+ setRankMsg(inviteError?'邀请链接不完整，请向好友索取新链接。':rankError||(local?'网络不可用，已保留本机成绩。可以分享快照。':busy?'正在同步…':!joined&&!sent&&endBest?'点「公开上榜」，好友就能看到你的分数。':'分享同一链接，好友打开就能看榜。'));
+ $('rankBack').textContent=mode==='result'?'返回成绩':'回到首页'
+}
+async function boardRequest(action,score){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),7500);
+ const opts={signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'};
+ let url=leaderboard+'?action='+action;
+ if(action==='submit'){
+  url+='&id='+boardId+'&name='+encodeURIComponent(nick)+'&score='+score
+ }else url+='&id='+boardId+'&limit=100';
+ try{
+  const res=await fetch(url,opts);
+  if(!res.ok)throw Error(String(res.status));
+  const {success,data}=await res.json();
+  if(!success||data?.id!==boardId||!Array.isArray(data.entries))throw Error('invalid');
+  return mergeScores(data.entries.map(e=>[e?.name,e?.score]))
+ }finally{clearTimeout(timeout)}
+}
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function markSent(score){
+ sent=score;save('rankName',nick);save('sentBest',sent);
+ pendingName='';pendingScore=0;save('pendingNick','');save('pendingScore',0)
+}
+async function syncRanks(){
+ if(busy){followUp=true;return}
+ busy=true;rankError='';renderRanks();
+ try{
+  serverRows=await boardRequest('get');online=true;checked=true;
+  save('rankCache',to64(serverRows));
+  const existing=serverRows.find(r=>r[0]===nick);
+  if(joined&&!sent&&existing){
+   // A dropped response must not make the player's own name look occupied.
+   if(pendingName===nick&&pendingScore===existing[1])markSent(pendingScore);
+   else{joined=false;save('joinRank','');rankError='这个昵称已有玩家使用，换个昵称再上榜吧。'}
+  }
+  if(joined&&validScore(endBest)&&sent<endBest){
+   const score=endBest;
+   for(let attempt=0;attempt<2;attempt++){
+    const gap=5350-(Date.now()-lastSubmit);
+    if(gap>0)await sleep(gap);
+    lastSubmit=Date.now();
+    pendingName=nick;pendingScore=score;
+    save('pendingNick',nick);save('pendingScore',score);
+    let failure;
+    try{await boardRequest('submit',score)}catch(e){failure=e}
+    // Re-read all 100 rows, even if the submit acknowledgement was lost.
+    serverRows=await boardRequest('get');save('rankCache',to64(serverRows));
+    if(serverRows.some(r=>r[0]===nick&&r[1]>=score)||!failure&&serverRows.length===100&&score<=serverRows[99][1]){
+     markSent(score);break
+    }
+    if(attempt||failure&&failure.message!=='429'){
+     rankError='成绩已保存在本机，稍后点刷新重试。';break
+    }
+   }
+  }
+ }catch(e){
+  checked=true;online=false;
+  if(e.message==='429')rankError='上榜太频繁，稍后点刷新重试。'
+ }finally{
+  busy=false;lastPoll=Date.now();renderRanks();
+  if(followUp){followUp=false;if(joined&&endBest>sent||!$('board').hidden&&!online)syncRanks()}
+ }
+}
+function showBoard(){
+ view('board');$('nickEdit').hidden=true;$('boardURL').hidden=true;
+ $('rankList').scrollTop=0;renderRanks();syncRanks()
+}
+function leaveBoard(){
+ if(mode==='result')result();else home()
+}
+$('openRank').onclick=$('rankLink').onclick=showBoard;
+$('rankClose').onclick=$('rankBack').onclick=leaveBoard;
+$('rankStart').onclick=()=>start(false,true);
+$('refreshRank').onclick=syncRanks;
+$('toggleRank').onclick=()=>{
+ joined=!joined;save('joinRank',joined?nick:'');rankError='';
+ if(joined)syncRanks();else renderRanks()
+};
+$('editName').onclick=()=>{
+ const el=$('nickInput');
+ $('nickEdit').hidden=!$('nickEdit').hidden;renderRanks();
+ if(!$('nickEdit').hidden){el.value=nick;el.focus();el.select()}
+};
+$('nickEdit').onsubmit=e=>{
+ e.preventDefault();
+ if(joined||sent)return;
+ const val=$('nickInput').value.trim();
+ if(!validName(val)){setRankMsg('请用 1–8 个汉字、字母、数字或下划线。');return}
+ if(serverRows.some(r=>r[0]===val)){setRankMsg('昵称已被使用，换一个试试。');return}
+ nick=val;save('nick',nick);$('nickEdit').hidden=true;$('boardURL').hidden=true;
+ rankError='';renderRanks()
+};
+setInterval(()=>{
+ if(!document.hidden&&!$('board').hidden&&$('nickEdit').hidden&&!busy&&Date.now()-lastPoll>=18000)syncRanks()
+},4000);
+window.addEventListener('online',()=>{if(!$('board').hidden||joined&&endBest>sent)syncRanks()});
+$('copyRank').onclick=async()=>{
+ const url=rankURL(),input=$('boardURL');
+ if(navigator.share){
+  try{await navigator.share({title:'飞跃深圳湾 · 无限榜',text:nick+' 邀你一起挑战深圳湾！',url});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(url);setRankMsg('邀请链接已复制，可以发给好友了。')}
+ catch{input.hidden=false;input.value=url;input.focus();input.select();setRankMsg('长按或按 Ctrl+C 复制邀请链接。')}
+};
+function openInvite(){collectLink();if(location.hash.startsWith('#rank=')&&mode==='home')showBoard()}
+window.addEventListener('hashchange',openInvite);
 function shareCard(){
  view('card');makePostcard();
  const area=$('report');
  area.value='🌊 飞跃深圳湾 · '+(run.endless?'无限模式':'闯关模式')+'\n冲过 '+run.hits+' 道浪，拿到 '+run.score+' 分！\n'+
-  '⭐ 完美 '+run.perfect+' 次，最高 '+run.max+' 连击\n💎 追光 '+run.lights+' 束，加分 '+run.lights*300+'\n'+(run.endless?'无限挑战，你能冲过几浪？':run.hits>=stage?'点亮人才公园无人机秀！':'你能超过我吗？');
- if(location.protocol==='https:')area.value+='\n'+location.origin+location.pathname.replace(/index\.html$/,'');
+  '⭐ '+run.perfect+' 完美 · '+run.max+' 连击 · '+run.lights+' 追光 · '+run.sync+' 合拍\n'+(run.endless?nick+' 邀你挑战无限榜！':run.hits>=stage?'点亮人才公园无人机秀！':'你能超过我吗？');
+ if(run.endless)area.value+='\n'+rankURL();
+ else if(location.protocol==='https:')area.value+='\n'+gameURL;
  fitReport();
  $('send').hidden=typeof navigator.share!=='function';
  $('notice').textContent='可长按保存成绩图，或复制文字'
@@ -1340,7 +1943,7 @@ function shareCard(){
 function fitReport(){
  const area=$('report');
  area.style.height='auto';
- area.style.height=(area.scrollHeight+6)+'px'
+ area.style.height=min(innerHeight*.285,area.scrollHeight+6)+'px'
 }
 async function copyReport(){
  const area=$('report');
@@ -1371,7 +1974,8 @@ canvas.addEventListener('pointerdown',e=>{
 });
 canvas.oncontextmenu=e=>e.preventDefault();
 window.addEventListener('keydown',e=>{
- if(e.repeat)return;
+ if(e.repeat||e.isComposing)return;
+ if(!$('board').hidden){if(e.code==='Escape')leaveBoard();return}
  if(e.code==='Escape'){
   if(mode==='show')exitShow();else if(mode==='paused')resume();
   else if(!$('rules').hidden)home();
@@ -1385,7 +1989,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('resize',resize);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();lastTime=performance.now()});
-resize();home();requestAnimationFrame(frame);
+resize();home();openInvite();requestAnimationFrame(frame);
 </script>
 </body>
 </html>
